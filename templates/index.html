@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digit Recognizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <div>
+          <h1>Digit Recognizer</h1>
+          <p class="subtitle">Draw a digit (0–9) or upload an image for real-time prediction.</p>
+        </div>
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle light/dark theme"
+        >
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </header>
+
+      <div class="grid">
+        <!-- Left panel: Canvas & controls -->
+        <section class="panel" aria-label="Drawing panel">
+          <div id="dropZone" class="canvas-wrapper">
+            <canvas
+              id="digitCanvas"
+              width="280"
+              height="280"
+              aria-label="Drawing canvas for digits 0 through 9"
+              role="img"
+            ></canvas>
+            <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+              Drop image here
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label for="brushSize" class="control-label">
+              Brush size: <strong id="brushSizeValue">18</strong> px
+            </label>
+            <input
+              id="brushSize"
+              type="range"
+              min="8"
+              max="32"
+              value="18"
+              aria-label="Brush size"
+            />
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch-label" for="autoPredict">
+              <input id="autoPredict" type="checkbox" checked />
+              <span>Auto-predict while drawing</span>
+            </label>
+            <span class="hint">Keys: <kbd>Enter</kbd> predict, <kbd>C</kbd> clear</span>
+          </div>
+
+          <div class="actions">
+            <button id="predictBtn" class="btn btn-primary" type="button" aria-label="Predict digit">
+              Predict
+            </button>
+            <button id="undoBtn" class="btn btn-secondary" type="button" aria-label="Undo last stroke" disabled>
+              Undo
+            </button>
+            <button id="clearBtn" class="btn btn-secondary" type="button" aria-label="Clear canvas">
+              Clear
+            </button>
+          </div>
+
+          <div class="upload-row">
+            <label for="imageUpload" class="upload-btn" tabindex="0">
+              Upload image
+            </label>
+            <input
+              id="imageUpload"
+              type="file"
+              accept="image/*"
+              aria-label="Upload a digit image"
+              hidden
+            />
+            <span class="hint">or drag &amp; drop onto the canvas</span>
+          </div>
+        </section>
+
+        <!-- Right panel: Prediction, chart & history -->
+        <section class="panel result-panel" aria-label="Prediction results" aria-live="polite">
+          <div class="prediction-box">
+            <div id="emptyState" class="empty-state">
+              Draw a digit to begin
+            </div>
+
+            <div id="loadingState" class="loading-state hidden" role="status" aria-label="Predicting">
+              <div class="spinner"></div>
+              <span>Analyzing...</span>
+            </div>
+
+            <div id="resultState" class="result-state hidden">
+              <span class="result-label">Prediction</span>
+              <div id="predictedDigit" class="predicted-digit">-</div>
+              <div id="confidenceText" class="confidence-text">0.0% confidence</div>
+            </div>
+
+            <div id="errorState" class="error-state hidden" role="alert"></div>
+          </div>
+
+          <div class="chart-wrapper">
+            <h2 class="section-title">Probabilities</h2>
+            <div class="chart-container">
+              <canvas id="probChart" aria-label="Probability bar chart for digits 0 through 9"></canvas>
+            </div>
+          </div>
+
+          <div class="history-wrapper">
+            <h2 class="section-title">Recent predictions</h2>
+            <ul id="historyList" class="history-list" aria-label="Last 5 predictions">
+              <li class="history-empty">No predictions yet</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+
