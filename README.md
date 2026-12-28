@@ -1,4 +1,4 @@
-# Digit Recognizer
+# HANDWRITTERN-DIGIT-RECOGNITION-USING-ML
 
 Draw a number (0–9) on your screen, and the app guesses what it is right away.
 
@@ -80,5 +80,5 @@ model will not fix a blocked TensorFlow runtime.
 3. The AI model looks at the image and picks the most likely digit from 0 to 9.
 4. The app shows the guessed number and how confident it is.
 
-# HANDWRITTERN-DIGIT-RECOGNITION-USING-ML
+
 
