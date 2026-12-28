@@ -81,4 +81,4 @@ model will not fix a blocked TensorFlow runtime.
 4. The app shows the guessed number and how confident it is.
 
 # HANDWRITTERN-DIGIT-RECOGNITION-USING-ML
-# HANDWRITTERN-DIGIT-RECOGNITION-USING-ML
+
